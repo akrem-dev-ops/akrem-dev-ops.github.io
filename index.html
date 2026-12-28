@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305080d'/%3E%3Cpath d='M18 46 32 16l14 30h-8l-6-14-6 14z' fill='%2334f5a3'/%3E%3C/svg%3E" />
+<title>Akrem Chikhaoui — Cybersecurity Analyst &amp; Developer in Abu Dhabi</title>
+<meta name="description" content="Akrem Chikhaoui is a self-taught cybersecurity analyst and developer based in Abu Dhabi, UAE. Creator of ShadowTrace, CrackVault-Suite, GhostLayer, war_room and the ELITE Network Penetration Tool — security tooling for network analysis, password recovery, Tor proxy enforcement, OSINT and penetration testing." />
+<meta name="author" content="Akrem Chikhaoui" />
+<meta name="robots" content="index, follow" />
+<meta name="keywords" content="Akrem Chikhaoui, cybersecurity analyst, Abu Dhabi, Python, network security, OSINT, ethical hacking, bug bounty, HackerOne, ShadowTrace, CrackVault-Suite, GhostLayer, war_room, penetration testing, password recovery, Tor" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Akrem Chikhaoui — Cybersecurity Analyst &amp; Developer" />
+<meta property="og:description" content="Self-taught cybersecurity analyst and developer in Abu Dhabi, UAE. Creator of ShadowTrace, CrackVault-Suite, GhostLayer, war_room and the ELITE Network Penetration Tool." />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Akrem Chikhaoui — Cybersecurity Analyst &amp; Developer" />
+<meta name="twitter:description" content="Python security tooling, network analysis, OSINT and automation — from Abu Dhabi, UAE." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Akrem Chikhaoui",
+  "jobTitle": "Cybersecurity Analyst and Developer",
+  "description": "Self-taught cybersecurity analyst and developer based in Abu Dhabi, UAE, building Python security tooling for network analysis, OSINT and automation.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE" },
+  "knowsAbout": ["Cybersecurity", "Python", "Network Security", "OSINT", "Ethical Hacking", "Bug Bounty", "Automation", "Password Recovery", "Penetration Testing", "Tor Proxy Enforcement"],
+  "knowsLanguage": ["Arabic", "English", "French"],
+  "sameAs": ["https://github.com/akrem-dev-ops"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#05080d; --bg2:#070c13; --panel:#0a111b; --panel2:#0d1622;
+    --line:#1b2a3d; --line-soft:#13202f;
+    --ink:#eef6f2; --muted:#9db3c4; --faint:#64798c;
+    --green:#34f5a3; --green-dim:#123b2a; --cyan:#38d6f5; --red:#ff4d5e; --amber:#ffc24d;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--green);color:#04120b}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- backdrop ---------- */
+  .backdrop{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 520px at 85% -10%, rgba(52,245,163,.10), transparent 60%),
+    radial-gradient(800px 500px at -10% 30%, rgba(56,214,245,.07), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 40%);}
+  .gridlines{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(56,214,245,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,245,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:linear-gradient(180deg,black 0%,transparent 78%);-webkit-mask-image:linear-gradient(180deg,black 0%,transparent 78%);}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(5,8,13,.78);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Oxanium",sans-serif;font-weight:700;letter-spacing:.02em;font-size:1.02rem;min-height:44px}
+  .brand .mark{width:36px;height:36px;flex:0 0 36px;border:1px solid var(--green-dim);border-radius:10px;display:grid;place-items:center;background:#07130d}
+  .brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+  .navlinks{display:flex;gap:4px;align-items:center}
+  .navlinks a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  .navlinks a:hover{color:var(--ink);background:var(--panel)}
+  .navlinks a.cta{color:#04120b;background:var(--green);font-weight:800}
+  .navlinks a.cta:hover{background:#5ff7b8}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 84px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);
+    border-radius:999px;padding:7px 14px 7px 11px;font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,245,163,.55);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,245,163,.5)}70%{box-shadow:0 0 0 9px rgba(52,245,163,0)}100%{box-shadow:0 0 0 0 rgba(52,245,163,0)}}
+  h1{font-family:"Oxanium",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.01em;
+    font-size:clamp(2.9rem,7.2vw,5.4rem);margin:26px 0 0;text-transform:uppercase}
+  h1 .surname{color:transparent;-webkit-text-stroke:2px var(--green)}
+  .role{font-family:"Oxanium",sans-serif;font-weight:600;font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--cyan);margin:20px 0 0;letter-spacing:.01em}
+  .role .sep{color:var(--faint)}
+  .lede{color:var(--muted);font-size:1.12rem;max-width:34em;margin:18px 0 0}
+  .lede strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:.98rem;
+    padding:14px 22px;border-radius:13px;min-height:52px;border:1px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--green);color:#04120b}
+  .btn.primary:hover{background:#5ff7b8}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green)}
+  .btn svg{flex:0 0 auto}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;color:var(--faint);font-size:.9rem;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta svg{color:var(--green)}
+
+  /* terminal panel */
+  .terminal{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(52,245,163,.04),0 0 60px rgba(52,245,163,.06)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.015)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .term-bar .t{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--faint);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term-bar .live{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.16em;color:var(--green);display:inline-flex;gap:6px;align-items:center}
+  .term-bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .canvas-box{position:relative;height:300px;background:radial-gradient(420px 240px at 50% 45%,rgba(56,214,245,.08),transparent 70%)}
+  #net{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .term-readout{border-top:1px solid var(--line-soft);padding:16px 18px 18px;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.9;color:var(--muted);min-height:118px}
+  .term-readout .p{color:var(--green)}
+  .term-readout .k{color:var(--cyan)}
+  .term-readout .w{color:var(--amber)}
+  .caret{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:-2px;margin-left:3px;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .term-tabs{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+  .term-tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:9px 15px;min-height:40px;font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .term-tabs button:hover{color:var(--ink);border-color:var(--cyan)}
+  .term-tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#04120b}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .sec-head{max-width:720px;margin-bottom:44px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px}
+  .kicker::after{content:"";height:1px;flex:0 0 56px;background:linear-gradient(90deg,var(--green),transparent)}
+  h2{font-family:"Oxanium",sans-serif;font-weight:700;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;margin:16px 0 0;letter-spacing:-.005em}
+  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+
+  /* featured project */
+  .featured{border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);overflow:hidden}
+  .feat-top{display:grid;grid-template-columns:1fr 1fr;min-height:340px}
+  .feat-copy{padding:44px}
+  .feat-tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .feat-copy h3{font-family:"Oxanium",sans-serif;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;margin:14px 0 0;font-weight:700}
+  .feat-copy h3 span{color:var(--green)}
+  .feat-copy>p{color:var(--muted);margin:16px 0 0}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .stack li{list-style:none;font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;color:var(--cyan);
+    border:1px solid rgba(56,214,245,.3);background:rgba(56,214,245,.06);border-radius:999px;padding:6px 12px}
+  ul.stack{padding:0}
+  .feat-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .feat-visual{position:relative;border-left:1px solid var(--line-soft);background:
+    radial-gradient(360px 260px at 60% 40%,rgba(255,77,94,.14),transparent 65%),
+    radial-gradient(420px 300px at 30% 75%,rgba(52,245,163,.10),transparent 65%),#060b12;min-height:320px}
+  .feat-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .feat-visual figcaption{position:absolute;left:18px;bottom:14px;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+  figure{margin:0}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-soft)}
+  .feat-cell{padding:28px;border-left:1px solid var(--line-soft)}
+  .feat-cell:first-child{border-left:0}
+  .feat-cell .ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--green-dim);background:#07130d;display:grid;place-items:center;color:var(--green);margin-bottom:16px}
+  .feat-cell h4{margin:0;font-family:"Oxanium",sans-serif;font-size:1.05rem;font-weight:600}
+  .feat-cell p{margin:8px 0 0;color:var(--muted);font-size:.93rem;line-height:1.6}
+
+  /* second project */
+  .project-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel);margin-top:28px}
+  .radar-box{position:relative;min-height:320px;background:radial-gradient(340px 260px at 50% 50%,rgba(52,245,163,.09),transparent 70%),#060b12}
+  .radar-box svg{position:absolute;inset:0;width:100%;height:100%}
+  .sweep{transform-origin:200px 170px;animation:sweep 7s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .project-copy{padding:44px}
+  .project-copy h3{font-family:"Oxanium",sans-serif;font-size:clamp(1.7rem,3.2vw,2.3rem);margin:14px 0 0;line-height:1.12;font-weight:700}
+  .project-copy>p{color:var(--muted);margin:16px 0 0}
+  .checklist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.98rem}
+  .checklist svg{flex:0 0 auto;color:var(--green);margin-top:3px}
+  .checklist strong{color:var(--ink)}
+
+
+  /* arsenal tools */
+  .arsenal-head{margin:72px 0 6px;max-width:720px}
+  .arsenal-head h3{font-family:"Oxanium",sans-serif;font-weight:700;font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.15;margin:16px 0 0}
+  .arsenal-head p{color:var(--muted);margin:12px 0 0;font-size:1.03rem}
+  .tool{display:grid;grid-template-columns:.92fr 1.08fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);margin-top:28px}
+  .tool.flip{grid-template-columns:1.08fr .92fr}
+  .tool.flip .tool-visual{order:2;border-right:0;border-left:1px solid var(--line-soft)}
+  .tool-visual{position:relative;min-height:380px;border-right:1px solid var(--line-soft);
+    background:radial-gradient(360px 280px at 50% 42%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),#060b12}
+  .tool-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .tool-visual figcaption{position:absolute;left:18px;bottom:14px;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+  .tool-copy{padding:44px}
+  .tool .feat-tag{color:var(--accent)}
+  .tool-copy h3{font-family:"Oxanium",sans-serif;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1;margin:14px 0 0;font-weight:700;overflow-wrap:anywhere}
+  .tool-copy h3 span{color:var(--accent)}
+  .tool-copy .repo{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--faint);margin:10px 0 0;letter-spacing:.04em}
+  .tool-copy>p.lede2{color:var(--muted);margin:16px 0 0;font-size:1.02rem}
+  .tool .checklist svg{color:var(--accent)}
+  .tool .btn.primary{background:var(--accent)}
+  .tool .btn.primary:hover{filter:brightness(1.12);background:var(--accent)}
+
+  /* expertise */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);padding:28px;transition:border-color .18s ease,transform .18s ease}
+  .skill:hover{border-color:rgba(52,245,163,.45);transform:translateY(-3px)}
+  .skill .num{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;color:var(--faint);letter-spacing:.18em}
+  .skill .ic{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;color:var(--green);margin:18px 0}
+  .skill h3{margin:0;font-family:"Oxanium",sans-serif;font-size:1.18rem;font-weight:600}
+  .skill p{margin:9px 0 0;color:var(--muted);font-size:.95rem;line-height:1.62}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .about-copy p{color:var(--muted);font-size:1.06rem;margin:0 0 18px}
+  .about-copy p strong{color:var(--ink)}
+  .about-copy .big{font-family:"Oxanium",sans-serif;font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.4;color:var(--ink);font-weight:600}
+  .about-copy .big em{color:var(--green);font-style:normal}
+  .facts{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+  .facts h3{margin:0;padding:20px 24px;font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--line-soft)}
+  .fact{display:flex;justify-content:space-between;gap:20px;padding:17px 24px;border-bottom:1px solid var(--line-soft)}
+  .fact:last-child{border-bottom:0}
+  .fact dt{color:var(--faint);font-weight:600;font-size:.9rem}
+  .fact dd{margin:0;font-weight:700;text-align:right;font-size:.95rem}
+  dl{margin:0}
+
+  /* approach strip */
+  .approach{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .step{padding:30px 28px;border-left:1px solid var(--line-soft)}
+  .step:first-child{border-left:0}
+  .step .n{font-family:"Oxanium",sans-serif;font-weight:800;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--green);line-height:1}
+  .step h3{margin:14px 0 0;font-family:"Oxanium",sans-serif;font-size:1.08rem;font-weight:600}
+  .step p{margin:7px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}
+
+  /* connect */
+  .connect{border:1px solid rgba(52,245,163,.35);border-radius:24px;padding:56px 44px;text-align:center;
+    background:radial-gradient(560px 300px at 50% -20%,rgba(52,245,163,.14),transparent 65%),var(--panel)}
+  .connect h2{margin-top:0}
+  .connect p{color:var(--muted);max-width:36em;margin:16px auto 0}
+  .connect .hero-ctas{justify-content:center}
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 42px;color:var(--faint);font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+  .foot a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 2px;display:inline-block}
+  .foot a:hover{color:var(--green)}
+
+  /* Sections render visibly by default — never gated on scroll state. */
+  .reveal{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid,.feat-top,.project-row,.about-grid,.tool,.tool.flip{grid-template-columns:1fr}
+    .tool-visual{border-right:0;border-bottom:1px solid var(--line-soft);min-height:320px}
+    .tool.flip .tool-visual{order:0;border-left:0}
+    .feat-visual{border-left:0;border-top:1px solid var(--line-soft)}
+    .feat-grid{grid-template-columns:1fr 1fr}
+    .feat-cell:nth-child(3){border-left:0}
+    .feat-cell{border-top:1px solid var(--line-soft)}
+    .feat-cell:nth-child(-n+2){border-top:0}
+    .skills{grid-template-columns:1fr 1fr}
+    .approach{grid-template-columns:1fr 1fr}
+    .step:nth-child(3){border-left:0}
+    .step{border-top:1px solid var(--line-soft)}
+    .step:nth-child(-n+2){border-top:0}
+    .navlinks a:not(.cta){display:none}
+    .hero{padding:48px 0 60px}
+    section{padding:60px 0}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .skills,.feat-grid,.approach{grid-template-columns:1fr}
+    .feat-cell,.step{border-left:0;border-top:1px solid var(--line-soft)}
+    .feat-cell:first-child,.step:first-child{border-top:0}
+    .feat-copy,.project-copy,.tool-copy{padding:30px 24px}
+    .connect{padding:42px 24px}
+    .canvas-box{height:250px}
+    .btn{width:100%;justify-content:center}
+    .hero-ctas .btn{flex:1 1 100%}
+    .brand small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .sweep,.caret,.status .dot{animation:none}
+    .btn,.skill{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="gridlines" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Akrem Chikhaoui — home">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20 12 4l8 16h-4.4L12 12.6 8.4 20H4Z" fill="#34f5a3"/></svg>
+      </span>
+      <span>Akrem Chikhaoui<small>Cybersecurity · Abu Dhabi</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Page sections">
+      <a href="#projects">Projects</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#about">About</a>
+      <a class="cta" href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Abu Dhabi, UAE — Cybersecurity</span>
+        <h1>Akrem<br /><span class="surname">Chikhaoui</span></h1>
+        <p class="role">Cybersecurity Analyst <span class="sep">&amp;</span> Developer</p>
+        <p class="lede">I build an arsenal of offensive and defensive security tools — live packet analysis, <strong>password recovery</strong>, Tor proxy enforcement, an OSINT war room and penetration testing — proven in public code.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#projects">Explore my work
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+          </a>
+          <a class="btn ghost" href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36 1.26 1.07 0 2.54 0 1.83-.02 3.31-.02 3.76 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            github.com/akrem-dev-ops
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Abu Dhabi, UAE</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>IT degree</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>Arabic · English · French</span>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Interactive visualization of ShadowTrace network analysis">
+        <div class="term-bar">
+          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+          <span class="t">akrem@shadowtrace: ~/net</span>
+          <span class="live">LIVE</span>
+        </div>
+        <div class="canvas-box"><canvas id="net" aria-hidden="true"></canvas></div>
+        <div class="term-readout" id="readout" aria-live="polite"></div>
+        <div class="term-tabs" role="group" aria-label="ShadowTrace capability views">
+          <button type="button" data-view="traffic" aria-pressed="true">Packet sniffing</button>
+          <button type="button" data-view="fingerprint" aria-pressed="false">OS fingerprinting</button>
+          <button type="button" data-view="geo" aria-pressed="false">Geo-location</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Selected work</p>
+        <h2>Security tools, built and shipped in public</h2>
+        <p>Not slideware — a working arsenal for network analysis, password recovery, proxy enforcement, OSINT and penetration testing, published openly on GitHub.</p>
+      </div>
+
+      <article class="featured reveal">
+        <div class="feat-top">
+          <div class="feat-copy">
+            <p class="feat-tag">★ Featured project</p>
+            <h3>ShadowTrace <span>v1.0</span><br />Real-Time Network Traffic Visualizer</h3>
+            <p>ShadowTrace captures live network traffic and turns it into a real-time visual map — every packet sniffed, every host fingerprinted, every connection placed on the globe as it happens.</p>
+            <ul class="stack" aria-label="ShadowTrace technology stack">
+              <li>Python</li><li>Scapy</li><li>Leaflet.js</li><li>WebSockets</li><li>Packet Analysis</li>
+            </ul>
+            <div class="feat-links">
+              <a class="btn primary" href="https://github.com/akrem-dev-ops/ShadowTrace" target="_blank" rel="noopener">View source on GitHub ↗</a>
+              <a class="btn ghost" href="https://www.linkedin.com/posts/akrem-chikhaoui_cybersecurity-networking-python-activity-7452718356169732096-vKRM" target="_blank" rel="noopener">Watch the demo on LinkedIn ↗</a>
+            </div>
+          </div>
+          <figure class="feat-visual">
+            <svg viewBox="0 0 560 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="glowR" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff4d5e" stop-opacity=".85"/><stop offset="45%" stop-color="#ff4d5e" stop-opacity=".25"/><stop offset="100%" stop-color="#ff4d5e" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#34f5a3" stop-opacity=".8"/><stop offset="100%" stop-color="#34f5a3" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g stroke="#1d3249" stroke-width="1">
+                <path d="M0 95h560M0 190h560M0 285h560M140 0v380M280 0v380M420 0v380" fill="none"/>
+              </g>
+              <g fill="none" stroke="#38d6f5" stroke-opacity=".45" stroke-width="1.4">
+                <path d="M280 200 Q200 110 92 96"/><path d="M280 200 Q360 96 470 82"/>
+                <path d="M280 200 Q170 262 78 300"/><path d="M280 200 Q400 270 492 296"/>
+                <path d="M280 200 Q300 120 356 60"/><path d="M280 200 Q220 300 190 348"/>
+              </g>
+              <g fill="#38d6f5">
+                <circle cx="92" cy="96" r="4"/><circle cx="470" cy="82" r="4"/><circle cx="78" cy="300" r="4"/>
+                <circle cx="492" cy="296" r="4"/><circle cx="356" cy="60" r="3.5"/><circle cx="190" cy="348" r="3.5"/>
+              </g>
+              <circle cx="280" cy="200" r="86" fill="url(#glowR)"/>
+              <circle cx="280" cy="200" r="34" fill="none" stroke="#ff4d5e" stroke-opacity=".6"/>
+              <circle cx="280" cy="200" r="56" fill="none" stroke="#ff4d5e" stroke-opacity=".3"/>
+              <circle cx="280" cy="200" r="7" fill="#ff4d5e"/>
+              <circle cx="92" cy="96" r="26" fill="url(#glowG)"/>
+              <circle cx="470" cy="82" r="26" fill="url(#glowG)"/>
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="#64798c">
+                <text x="104" y="90">host · fingerprinted</text>
+                <text x="352" y="76">geo-located</text>
+                <text x="300" y="196" fill="#ff8a94">live capture</text>
+                <text x="90" y="326">packet stream</text>
+              </g>
+            </svg>
+            <figcaption>Illustrative visualization</figcaption>
+          </figure>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-cell">
+            <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg></div>
+            <h4>Live packet sniffing</h4>
+            <p>Real-time capture and inspection of network traffic, powered by Python and Scapy.</p>
+          </div>
+          <div class="feat-cell">
+            <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5M9 14c0 3-.6 5-1.8 7M5.5 10a7 7 0 0 1 13 0c0 4-.6 7-2 10M3 12a9.5 9.5 0 0 1 18 0"/></svg></div>
+            <h4>OS fingerprinting</h4>
+            <p>Identifies the operating system behind each host from TTL and TCP window-size signatures.</p>
+          </div>
+          <div class="feat-cell">
+            <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <h4>Geo-location mapping</h4>
+            <p>Plots connections on an interactive Leaflet.js map, so traffic has a place, not just an address.</p>
+          </div>
+          <div class="feat-cell">
+            <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+            <h4>Real-time sync</h4>
+            <p>WebSockets stream every capture to the interface instantly — no refresh, no lag, no blind spots.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-row reveal">
+        <figure class="radar-box">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#34f5a3" stop-opacity="0"/><stop offset="100%" stop-color="#34f5a3" stop-opacity=".28"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#1d3249">
+              <circle cx="200" cy="170" r="52"/><circle cx="200" cy="170" r="102"/><circle cx="200" cy="170" r="150"/>
+              <path d="M200 8v324M38 170h324"/>
+            </g>
+            <g class="sweep"><path d="M200 170 L350 170 A150 150 0 0 0 306 64 Z" fill="url(#beam)"/><path d="M200 170 L350 170" stroke="#34f5a3" stroke-width="1.6"/></g>
+            <circle cx="200" cy="170" r="5" fill="#34f5a3"/>
+            <g fill="#38d6f5"><circle cx="262" cy="112" r="4.5"/><circle cx="128" cy="226" r="4.5"/><circle cx="292" cy="238" r="4"/></g>
+            <circle cx="118" cy="104" r="6" fill="#ff4d5e"/>
+            <circle cx="118" cy="104" r="15" fill="none" stroke="#ff4d5e" stroke-opacity=".55"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11">
+              <text x="136" y="100" fill="#ff8a94">unknown device — flagged</text>
+              <text x="274" y="108" fill="#64798c">identified</text>
+              <text x="84" y="252" fill="#64798c">identified</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="project-copy">
+          <p class="feat-tag">Network defense</p>
+          <h3>Network Mapper</h3>
+          <p>Know exactly what is on your network. Network Mapper scans a local network, identifies every connected device, and flags the ones that should not be there.</p>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Full local scan</strong> — discovers devices across the network automatically.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Device identification</strong> — puts a name to every host it finds.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Unknown-device alerts</strong> — anything unrecognized gets flagged for investigation.</span></li>
+          </ul>
+          <ul class="stack" aria-label="Network Mapper technology stack"><li>Python</li><li>Network Scanning</li><li>Device Discovery</li></ul>
+          <div class="feat-links">
+            <a class="btn ghost" href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener">More on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="arsenal-head reveal">
+        <p class="kicker">The arsenal</p>
+        <h3>ShadowTrace is only the beginning</h3>
+        <p>Four more systems from the same workshop — password recovery, tactical proxy enforcement, a cinematic OSINT war room, and a professional penetration-testing scanner. Each one public, each one linked to its source.</p>
+      </div>
+
+      <article class="tool reveal" style="--accent:#ffc24d">
+        <figure class="tool-visual">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffc24d" stop-opacity=".5"/><stop offset="100%" stop-color="#ffc24d" stop-opacity="0"/>
+            </radialGradient></defs>
+            <circle cx="200" cy="138" r="104" fill="url(#glowA)"/>
+            <g fill="none" stroke="#ffc24d">
+              <circle cx="200" cy="138" r="82" stroke-opacity=".55" stroke-width="2"/>
+              <circle cx="200" cy="138" r="62" stroke-opacity=".35"/>
+              <circle cx="200" cy="138" r="40" stroke-opacity=".5"/>
+              <path d="M200 56v22M200 198v22M118 138h22M260 138h22M142 80l16 16M242 180l16 16M258 80l-16 16M158 180l-16 16" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="200" cy="138" r="17" fill="#ffc24d"/>
+            <rect x="195" y="138" width="10" height="26" rx="5" fill="#060b12"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <rect x="42" y="38" width="58" height="26" rx="13" fill="none" stroke="#ffc24d" stroke-opacity=".6"/><text x="58" y="55" fill="#ffc24d">RAR</text>
+              <rect x="288" y="38" width="76" height="26" rx="13" fill="none" stroke="#ffc24d" stroke-opacity=".6"/><text x="303" y="55" fill="#ffc24d">OFFICE</text>
+              <text x="64" y="252" fill="#64798c" font-weight="500">PARALLEL CORES · LIVE TELEMETRY</text>
+            </g>
+            <g>
+              <rect x="64" y="264" width="272" height="9" rx="4.5" fill="#1b2a3d"/><rect x="64" y="264" width="228" height="9" rx="4.5" fill="#ffc24d"/>
+              <rect x="64" y="284" width="272" height="9" rx="4.5" fill="#1b2a3d"/><rect x="64" y="284" width="176" height="9" rx="4.5" fill="#ff9d4d"/>
+              <rect x="64" y="304" width="272" height="9" rx="4.5" fill="#1b2a3d"/><rect x="64" y="304" width="252" height="9" rx="4.5" fill="#ffe08a"/>
+            </g>
+          </svg>
+          <figcaption>Illustrative visualization</figcaption>
+        </figure>
+        <div class="tool-copy">
+          <p class="feat-tag">Password recovery engine</p>
+          <h3>CrackVault<span>-Suite</span></h3>
+          <p class="repo">github.com/akrem-dev-ops/CrackVault-Suite</p>
+          <p class="lede2">A high-performance password recovery engine for locked RAR archives and Office documents — asynchronous, multi-core, and reporting its own progress in real time while it works.</p>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Asynchronous multi-core engine</strong> — parallel processing built for high-performance recovery.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>RAR and Office coverage</strong> — one suite for archives and documents alike.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Real-time telemetry</strong> — live visibility into the recovery as it runs, never a blind wait.</span></li>
+          </ul>
+          <ul class="stack" aria-label="CrackVault-Suite technology stack"><li>Python</li><li>Asynchronous</li><li>Multi-Core</li><li>RAR</li><li>Office</li><li>Real-Time Telemetry</li></ul>
+          <div class="feat-links">
+            <a class="btn primary" href="https://github.com/akrem-dev-ops/CrackVault-Suite" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool flip reveal" style="--accent:#a78bfa">
+        <figure class="tool-visual">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="glowV" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity=".45"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+            </radialGradient></defs>
+            <circle cx="200" cy="148" r="112" fill="url(#glowV)"/>
+            <ellipse cx="200" cy="148" rx="152" ry="58" fill="none" stroke="#a78bfa" stroke-opacity=".4" stroke-dasharray="5 7" transform="rotate(-16 200 148)"/>
+            <g fill="#a78bfa"><circle cx="66" cy="186" r="5"/><circle cx="334" cy="110" r="5"/><circle cx="262" cy="86" r="4"/></g>
+            <path d="M334 110l-16-2 8 14z" fill="#a78bfa"/>
+            <g fill="none" stroke-linejoin="round">
+              <path d="M200 66l58 20v52c0 40-25 66-58 82-33-16-58-42-58-82V86l58-20Z" stroke="#38d6f5" stroke-opacity=".45" transform="translate(14 10)"/>
+              <path d="M200 66l58 20v52c0 40-25 66-58 82-33-16-58-42-58-82V86l58-20Z" stroke="#a78bfa" stroke-opacity=".65" transform="translate(-14 10)"/>
+              <path d="M200 66l58 20v52c0 40-25 66-58 82-33-16-58-42-58-82V86l58-20Z" fill="rgba(167,139,250,.10)" stroke="#a78bfa" stroke-width="2"/>
+            </g>
+            <circle cx="200" cy="132" r="17" fill="none" stroke="#eef6f2" stroke-width="2.4"/>
+            <rect x="195" y="132" width="10" height="28" rx="5" fill="#eef6f2"/>
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <text x="40" y="48" fill="#a78bfa">TOR ROTATION</text>
+              <text x="238" y="48" fill="#38d6f5">GEO-LOCKED EXIT</text>
+              <text x="64" y="262" fill="#64798c" font-weight="500">THROUGHPUT · LIVE</text>
+            </g>
+            <rect x="64" y="272" width="272" height="46" rx="10" fill="none" stroke="#1b2a3d"/>
+            <polyline points="76,306 112,292 148,300 184,282 220,294 256,280 292,290 324,284" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Illustrative visualization</figcaption>
+        </figure>
+        <div class="tool-copy">
+          <p class="feat-tag">Tactical proxy enforcement · Windows</p>
+          <h3>Ghost<span>Layer</span></h3>
+          <p class="repo">github.com/akrem-dev-ops/GhostLayer</p>
+          <p class="lede2">An advanced tactical proxy enforcer for Windows. GhostLayer keeps traffic behind Tor, rotates the exit identity automatically, locks exits to chosen geography, and watches throughput live.</p>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Automated Tor IP rotation</strong> — the exit identity changes on its own, on schedule.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Strict exit-node geo-locking</strong> — exits constrained to the geography you choose, no drift.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Real-time throughput monitoring</strong> — see exactly what the layer is carrying, as it carries it.</span></li>
+          </ul>
+          <ul class="stack" aria-label="GhostLayer technology stack"><li>Windows</li><li>Tor</li><li>IP Rotation</li><li>Geo-Locking</li><li>Throughput Monitoring</li></ul>
+          <div class="feat-links">
+            <a class="btn primary" href="https://github.com/akrem-dev-ops/GhostLayer" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool reveal" style="--accent:#38d6f5">
+        <figure class="tool-visual">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="34" y="34" width="332" height="272" rx="16" fill="rgba(56,214,245,.04)" stroke="#1d3249"/>
+            <path d="M34 66h332" stroke="#1d3249"/>
+            <circle cx="56" cy="50" r="5" fill="#ff5f57"/><circle cx="76" cy="50" r="5" fill="#febc2e"/><circle cx="96" cy="50" r="5" fill="#28c840"/>
+            <g font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
+              <rect x="52" y="82" width="92" height="24" rx="12" fill="none" stroke="#38d6f5" stroke-opacity=".6"/><text x="64" y="98" fill="#38d6f5">USERNAME</text>
+              <rect x="156" y="82" width="72" height="24" rx="12" fill="none" stroke="#38d6f5" stroke-opacity=".6"/><text x="172" y="98" fill="#38d6f5">EMAIL</text>
+              <rect x="240" y="82" width="108" height="24" rx="12" fill="none" stroke="#ff4d5e" stroke-opacity=".65"/><text x="254" y="98" fill="#ff8a94">DATA VECTORS</text>
+            </g>
+            <g fill="none" stroke="#1d4a5e">
+              <circle cx="138" cy="206" r="66"/><circle cx="138" cy="206" r="44"/><circle cx="138" cy="206" r="22"/>
+              <path d="M138 140v132M72 206h132"/>
+            </g>
+            <path d="M138 206 L204 206 A66 66 0 0 0 185 159 Z" fill="rgba(56,214,245,.18)"/>
+            <path d="M138 206 L204 206" stroke="#38d6f5" stroke-width="1.8"/>
+            <circle cx="138" cy="206" r="4.5" fill="#38d6f5"/>
+            <circle cx="172" cy="178" r="4.5" fill="#34f5a3"/><circle cx="104" cy="238" r="4.5" fill="#ff4d5e"/>
+            <g stroke="#24405a" stroke-width="5" stroke-linecap="round">
+              <path d="M232 140h104M232 162h84M232 184h96"/>
+            </g>
+            <rect x="284" y="214" width="54" height="68" rx="7" fill="rgba(255,77,94,.10)" stroke="#ff4d5e" stroke-opacity=".7"/>
+            <path d="M322 214l16 16h-16z" fill="#ff4d5e" fill-opacity=".55"/>
+            <text x="296" y="256" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#ff8a94">PDF</text>
+            <text x="52" y="298" font-family="JetBrains Mono, monospace" font-size="11" fill="#64798c">LIVE RADAR CONSOLE · AUTO REPORT</text>
+          </svg>
+          <figcaption>Illustrative visualization</figcaption>
+        </figure>
+        <div class="tool-copy">
+          <p class="feat-tag">Cinematic OSINT platform</p>
+          <h3>War <span>Room</span></h3>
+          <p class="repo">github.com/akrem-dev-ops/war_room</p>
+          <p class="lede2">An advanced cinematic OSINT platform that turns usernames, emails and data vectors into an interactive cyber war room console — live radar interface, and the report writes itself as a PDF.</p>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Multi-vector input</strong> — usernames, emails and data vectors feed one console.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Live radar UI</strong> — an interactive war room interface, not a static results page.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Automatic PDF generation</strong> — findings compiled into a report without manual write-up.</span></li>
+          </ul>
+          <ul class="stack" aria-label="war_room technology stack"><li>Python</li><li>OSINT</li><li>Radar UI</li><li>PDF Generation</li></ul>
+          <div class="feat-links">
+            <a class="btn primary" href="https://github.com/akrem-dev-ops/war_room" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool flip reveal" style="--accent:#34f5a3">
+        <figure class="tool-visual">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="scanbeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#34f5a3" stop-opacity="0"/><stop offset="100%" stop-color="#34f5a3" stop-opacity=".22"/>
+            </linearGradient></defs>
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <text x="64" y="52" fill="#34f5a3">MULTI-THREADED SCAN</text>
+              <text x="64" y="306" fill="#64798c" font-weight="500">PORTS MAPPED · WEAKNESSES FLAGGED</text>
+            </g>
+            <g fill="none" stroke="#1d3249">
+              <rect x="64" y="72" width="36" height="36" rx="8"/><rect x="110" y="72" width="36" height="36" rx="8"/><rect x="156" y="72" width="36" height="36" rx="8"/><rect x="202" y="72" width="36" height="36" rx="8"/><rect x="248" y="72" width="36" height="36" rx="8"/><rect x="294" y="72" width="36" height="36" rx="8"/>
+              <rect x="64" y="118" width="36" height="36" rx="8"/><rect x="110" y="118" width="36" height="36" rx="8"/><rect x="156" y="118" width="36" height="36" rx="8"/><rect x="202" y="118" width="36" height="36" rx="8"/><rect x="248" y="118" width="36" height="36" rx="8"/><rect x="294" y="118" width="36" height="36" rx="8"/>
+              <rect x="64" y="164" width="36" height="36" rx="8"/><rect x="110" y="164" width="36" height="36" rx="8"/><rect x="156" y="164" width="36" height="36" rx="8"/><rect x="202" y="164" width="36" height="36" rx="8"/><rect x="248" y="164" width="36" height="36" rx="8"/><rect x="294" y="164" width="36" height="36" rx="8"/>
+              <rect x="64" y="210" width="36" height="36" rx="8"/><rect x="110" y="210" width="36" height="36" rx="8"/><rect x="156" y="210" width="36" height="36" rx="8"/><rect x="202" y="210" width="36" height="36" rx="8"/><rect x="248" y="210" width="36" height="36" rx="8"/><rect x="294" y="210" width="36" height="36" rx="8"/>
+            </g>
+            <g fill="rgba(52,245,163,.28)" stroke="#34f5a3">
+              <rect x="110" y="72" width="36" height="36" rx="8"/><rect x="248" y="118" width="36" height="36" rx="8"/>
+              <rect x="64" y="164" width="36" height="36" rx="8"/><rect x="202" y="210" width="36" height="36" rx="8"/>
+            </g>
+            <rect x="156" y="164" width="36" height="36" rx="8" fill="rgba(255,77,94,.3)" stroke="#ff4d5e" stroke-width="2"/>
+            <circle cx="174" cy="182" r="30" fill="none" stroke="#ff4d5e" stroke-opacity=".6"/>
+            <path d="M174 144v14M174 206v14M136 182h14M198 182h14" stroke="#ff4d5e" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+            <rect x="238" y="64" width="104" height="190" fill="url(#scanbeam)"/>
+            <path d="M342 64v190" stroke="#34f5a3" stroke-width="2"/>
+          </svg>
+          <figcaption>Illustrative visualization</figcaption>
+        </figure>
+        <div class="tool-copy">
+          <p class="feat-tag">Penetration testing · Vulnerability assessment</p>
+          <h3>Elite Network Penetration Tool <span>V4</span></h3>
+          <p class="repo">github.com/akrem-dev-ops/ELITE-NETWORK-PENETRATION-TOOL-V4</p>
+          <p class="lede2">A professional multi-threaded port scanner and vulnerability assessment tool — the offensive side of the arsenal, built to find the exposed service and the weakness behind it.</p>
+          <ul class="checklist">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Multi-threaded scanning</strong> — many checks running in parallel, not one at a time.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Port scanning</strong> — maps the exposed services a target is really offering.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span><strong>Vulnerability assessment</strong> — surfaces weaknesses for hardening before an attacker finds them.</span></li>
+          </ul>
+          <ul class="stack" aria-label="Elite Network Penetration Tool V4 technology stack"><li>Python</li><li>Multi-Threaded</li><li>Port Scanning</li><li>Vulnerability Assessment</li></ul>
+          <div class="feat-links">
+            <a class="btn primary" href="https://github.com/akrem-dev-ops/ELITE-NETWORK-PENETRATION-TOOL-V4" target="_blank" rel="noopener">View source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EXPERTISE ================= -->
+  <section id="expertise" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Expertise</p>
+        <h2>An offensive mindset, an engineer's toolkit</h2>
+        <p>Self-taught, project-proven, and focused where modern security actually happens: the network, the code, and the open-source trail people leave behind.</p>
+      </div>
+      <div class="skills">
+        <div class="skill reveal">
+          <span class="num">/ 01</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16M13.5 5l-3 14"/></svg></div>
+          <h3>Python Development</h3>
+          <p>Security tooling built end to end in Python — from packet capture with Scapy to the interfaces that visualize it.</p>
+        </div>
+        <div class="skill reveal">
+          <span class="num">/ 02</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4 6 16.8M12 7.4l6 9.4M7.4 19h9.2"/></svg></div>
+          <h3>Network Security</h3>
+          <p>Traffic analysis, host fingerprinting and device discovery — understanding a network deeply enough to defend it.</p>
+        </div>
+        <div class="skill reveal">
+          <span class="num">/ 03</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.8-4.8M11 8v3l2 2"/></svg></div>
+          <h3>OSINT</h3>
+          <p>Open-source intelligence with a cinematic edge — War Room turns usernames, emails and data vectors into a live radar console with automatic PDF reports.</p>
+        </div>
+        <div class="skill reveal">
+          <span class="num">/ 04</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></div>
+          <h3>Ethical Hacking</h3>
+          <p>Thinking like an attacker to find the weakness first — multi-threaded port scanning and vulnerability assessment with the Elite Network Penetration Tool V4.</p>
+        </div>
+        <div class="skill reveal">
+          <span class="num">/ 05</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+          <h3>Bug Bounty — HackerOne</h3>
+          <p>Hunting vulnerabilities on HackerOne, where findings are tested against real systems and real defenses.</p>
+        </div>
+        <div class="skill reveal">
+          <span class="num">/ 06</span>
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+          <h3>Automation</h3>
+          <p>Turning repetitive security work into systems that run themselves — automated Tor IP rotation in GhostLayer, asynchronous multi-core recovery in CrackVault-Suite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">About</p>
+        <h2>Self-taught. Project-proven.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="big">I'm Akrem Chikhaoui, a cybersecurity analyst and developer in Abu Dhabi who learned security the hard way — <em>by building the tools myself.</em></p>
+          <p>With an IT degree as the foundation and relentless self-teaching on top, I focus on the layer where attacks actually travel: <strong>the network</strong>. My flagship project, <strong>ShadowTrace</strong>, sniffs live traffic, fingerprints operating systems from packet signatures, and maps connections geographically in real time. Around it stands a full arsenal: <strong>CrackVault-Suite</strong> recovers RAR and Office passwords with an asynchronous multi-core engine, <strong>GhostLayer</strong> enforces Tor proxying on Windows with automated IP rotation and geo-locked exits, <strong>War Room</strong> turns OSINT vectors into a live radar console with automatic PDF reports, and the <strong>Elite Network Penetration Tool V4</strong> scans ports and assesses vulnerabilities in parallel — while <strong>Network Mapper</strong> keeps watch over local networks and flags any device that doesn't belong.</p>
+          <p>Beyond my own tooling, I practice <strong>ethical hacking and bug bounty hunting on HackerOne</strong>, work with <strong>OSINT</strong>, and automate security workflows in <strong>Python</strong>. I operate in <strong>Arabic, English and French</strong> — an advantage in the UAE's international security landscape.</p>
+          <p>Everything I build is published openly. Don't take my word for it — read the code.</p>
+        </div>
+        <div class="facts reveal">
+          <h3>Profile</h3>
+          <dl>
+            <div class="fact"><dt>Name</dt><dd>Akrem Chikhaoui</dd></div>
+            <div class="fact"><dt>Role</dt><dd>Cybersecurity Analyst &amp; Developer</dd></div>
+            <div class="fact"><dt>Based in</dt><dd>Abu Dhabi, UAE</dd></div>
+            <div class="fact"><dt>Education</dt><dd>IT degree</dd></div>
+            <div class="fact"><dt>Focus</dt><dd>Network security · OSINT · Pentesting</dd></div>
+            <div class="fact"><dt>Arsenal</dt><dd>ShadowTrace · CrackVault-Suite · GhostLayer · War Room · Elite V4</dd></div>
+            <div class="fact"><dt>Bug bounty</dt><dd>HackerOne</dd></div>
+            <div class="fact"><dt>Languages</dt><dd>Arabic · English · French</dd></div>
+            <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener" style="color:var(--green);text-decoration:none">akrem-dev-ops ↗</a></dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div style="height:44px"></div>
+      <div class="approach reveal" aria-label="How I work">
+        <div class="step"><div class="n">01</div><h3>Observe</h3><p>Capture the traffic and map the terrain before touching anything.</p></div>
+        <div class="step"><div class="n">02</div><h3>Analyze</h3><p>Fingerprint hosts, trace connections, separate signal from noise.</p></div>
+        <div class="step"><div class="n">03</div><h3>Automate</h3><p>Turn the manual check into a tool that runs every time, the same way.</p></div>
+        <div class="step"><div class="n">04</div><h3>Secure</h3><p>Flag what doesn't belong and close the gap before it's exploited.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONNECT ================= -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="connect reveal">
+        <p class="kicker" style="justify-content:center">Connect</p>
+        <h2 style="margin-top:16px">Let's talk security</h2>
+        <p>For cybersecurity opportunities, collaboration, or a conversation about network defense — find me where the code lives.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener">GitHub — akrem-dev-ops ↗</a>
+          <a class="btn ghost" href="https://www.linkedin.com/posts/akrem-chikhaoui_cybersecurity-networking-python-activity-7452718356169732096-vKRM" target="_blank" rel="noopener">ShadowTrace on LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Akrem Chikhaoui — Cybersecurity Analyst &amp; Developer, Abu Dhabi, UAE.</span>
+    <span>
+      <a href="https://github.com/akrem-dev-ops" target="_blank" rel="noopener">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="#projects">The arsenal</a>
+      &nbsp;·&nbsp;
+      <a href="#top">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- terminal readout views ---- */
+  var views = {
+    traffic: [
+      '<span class="p">$</span> shadowtrace --sniff --live',
+      '<span class="k">[capture]</span> live packet sniffing · Python + Scapy',
+      '<span class="k">[stream]</span> every packet inspected as it crosses the wire<span class="caret"></span>'
+    ],
+    fingerprint: [
+      '<span class="p">$</span> shadowtrace --fingerprint',
+      '<span class="k">[probe]</span> TTL + TCP window-size signatures',
+      '<span class="k">[result]</span> operating system identified per host<span class="caret"></span>'
+    ],
+    geo: [
+      '<span class="p">$</span> shadowtrace --map',
+      '<span class="k">[geo]</span> connections plotted on a Leaflet.js map',
+      '<span class="k">[sync]</span> WebSockets push updates in real time<span class="caret"></span>'
+    ]
+  };
+  var readout = document.getElementById("readout");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".term-tabs button"));
+  var mode = "traffic";
+  function setView(name){
+    mode = name;
+    readout.innerHTML = views[name].join("<br>");
+    tabs.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.view === name ? "true" : "false"); });
+  }
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ setView(b.dataset.view); }); });
+  setView("traffic");
+
+  /* ---- animated network canvas ---- */
+  var canvas = document.getElementById("net");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, nodes = [], packets = [], raf = null, t = 0;
+
+  function resize(){
+    var box = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = box.width; H = box.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+  function build(){
+    nodes = [];
+    var cx = W / 2, cy = H / 2;
+    nodes.push({ x: cx, y: cy, r: 6, hub: true });
+    var ring = 9;
+    for (var i = 0; i < ring; i++){
+      var a = (i / ring) * Math.PI * 2 + 0.35;
+      var rad = Math.min(W, H) * (0.30 + (i % 3) * 0.075);
+      nodes.push({
+        x: cx + Math.cos(a) * rad * 1.45,
+        y: cy + Math.sin(a) * rad * 0.92,
+        r: 3 + (i % 3),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    packets = [];
+    for (var p = 0; p < 14; p++) spawn(true);
+  }
+  function spawn(anywhere){
+    var target = 1 + Math.floor(Math.random() * (nodes.length - 1));
+    packets.push({ to: target, prog: anywhere ? Math.random() : 0, speed: 0.004 + Math.random() * 0.008, out: Math.random() > 0.45 });
+  }
+  function draw(){
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    var hub = nodes[0];
+    var accent = mode === "geo" ? "#38d6f5" : mode === "fingerprint" ? "#ffc24d" : "#34f5a3";
+
+    /* links */
+    ctx.lineWidth = 1;
+    for (var i = 1; i < nodes.length; i++){
+      var n = nodes[i];
+      ctx.strokeStyle = "rgba(56,214,245,0.20)";
+      ctx.beginPath(); ctx.moveTo(hub.x, hub.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+    }
+    /* radar rings around hub */
+    for (var k = 0; k < 3; k++){
+      var rr = ((t * 26 + k * 30) % 90) + 8;
+      ctx.strokeStyle = "rgba(52,245,163," + (0.22 * (1 - rr / 98)).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(hub.x, hub.y, rr, 0, Math.PI * 2); ctx.stroke();
+    }
+    /* packets */
+    packets = packets.filter(function(pk){ return pk.prog <= 1; });
+    while (packets.length < 14) spawn(false);
+    packets.forEach(function(pk){
+      pk.prog += pk.speed;
+      var dest = nodes[pk.to];
+      var from = pk.out ? hub : dest, to = pk.out ? dest : hub;
+      var x = from.x + (to.x - from.x) * pk.prog;
+      var y = from.y + (to.y - from.y) * pk.prog;
+      ctx.fillStyle = accent;
+      ctx.shadowColor = accent; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(x, y, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+    /* nodes */
+    nodes.forEach(function(n, idx){
+      var pulse = idx === 0 ? 1 : 1 + Math.sin(t * 2 + n.phase) * 0.18;
+      ctx.fillStyle = idx === 0 ? "#ff4d5e" : "#38d6f5";
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = idx === 0 ? 16 : 9;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      if (idx > 0){
+        ctx.strokeStyle = "rgba(56,214,245,0.35)";
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * pulse + 5, 0, Math.PI * 2); ctx.stroke();
+      }
+    });
+    if (!reduced) raf = requestAnimationFrame(draw);
+  }
+  resize();
+  draw();
+  var resizeTimer;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      if (raf) cancelAnimationFrame(raf);
+      resize(); draw();
+    }, 160);
+  });
+
+  /* ---- scroll reveal ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
